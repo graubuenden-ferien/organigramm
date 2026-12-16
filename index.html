@@ -14,7 +14,7 @@
     --font-circular:"CircularGraubuendenWeb","Circular Std","CircularStd","DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
     --font-mix:"TheMix","TheMixOsF","TheMix Plain","Alegreya Sans","Gill Sans","Trebuchet MS",sans-serif;
     --ink:#191813; --muted:#474642; --line:#A19E8C;
-    /* Granit-Stufen: dunkel (CEO) > Bereich > Einheit Ebene 1 > Einheit Ebene 2+ */
+    /* Eine Farbe: Granit (CEO und Bereichsköpfe), Karten weiss */
     --granit:#79775F; --granit-hover:#666450;
     --granit-50:#C0BFB2; --granit-25:#E0DFD9; --granit-10:#F2F2F0;
   }
@@ -33,7 +33,7 @@
   .lines path{fill:none;stroke:var(--line);stroke-width:1}
 
   .ceo-row{display:flex;justify-content:center;margin-bottom:34px}
-  .ceo{position:relative;z-index:2;min-width:13em;text-align:center;padding:.7em 1.6em .75em;border-radius:0;background:var(--granit-hover);color:#fff}
+  .ceo{position:relative;z-index:2;min-width:13em;text-align:center;padding:.7em 1.6em .75em;border-radius:0;background:var(--granit);color:#fff}
   .ceo b{display:block;font-size:.95em;font-weight:700;letter-spacing:.03em}
   .ceo span{display:block;font-size:1.2em;margin-top:.15em}
 
@@ -43,12 +43,11 @@
           display:flex;flex-direction:column;justify-content:space-between;gap:.55em}
   .b-head h2{margin:0;font-size:1.17em;line-height:1.2;font-weight:700;text-wrap:balance}
   .b-head .lead{font-size:1.08em;line-height:1.3}
-  .b-body{flex:1;background:var(--granit-10);padding:22px 10px 16px;border-radius:0}
+  .b-body{flex:1;background:#fff;border:1px solid var(--granit-25);padding:22px 10px 16px;border-radius:0}
   .cols{display:grid;column-gap:14px;align-items:start}
   .col{display:flex;flex-direction:column;gap:12px;min-width:0}
 
   .card{position:relative;z-index:2;border-radius:0;padding:.62em .55em .68em;text-align:center;background:#fff;border:1px solid var(--granit-25)}
-  .card.l1{background:var(--granit-25);border-color:var(--granit-50)}
   .card h3{margin:0 0 .28em;font-size:1em;line-height:1.22;font-weight:700;text-wrap:balance;overflow-wrap:break-word}
   .card .p{font-size:.96em;color:var(--muted);line-height:1.32;text-wrap:balance;overflow-wrap:break-word}
   .card.notitle{padding-top:.7em}
@@ -258,7 +257,7 @@ function cardHtml(u, depth){
     ? ps.map(p => `<div class="p">${nameHtml(p)}</div>`).join('')
     : `<div class="p vakant">${u.vakant ? 'vakant' : '–'}</div>`;
   const title = u.titel_aus ? '' : `<h3>${esc(hy(u.name))}</h3>`;
-  const cls = 'card' + (depth === 1 ? ' l1' : '') + (u.titel_aus ? ' notitle' : '');
+  const cls = 'card' + (u.titel_aus ? ' notitle' : '');
   return `<article class="${cls}" data-id="${esc(u.id)}">${title}${body}</article>`;
 }
 const dfsCards = (u, depth) => cardHtml(u, depth) + u.kids.map(k => dfsCards(k, depth + 1)).join('');
