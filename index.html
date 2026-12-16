@@ -116,10 +116,10 @@ const CONFIG = {
    Einheit: [id, name, parent, farbe, sortierung, vakant, spalte, titel_ausblenden] */
 const SNAP_U = [
  ['GF','Graubünden Ferien',null,'#79775F',0,0,null,0],
- ['MK','Marketing','GF','#A45248',1,0,null,0],
- ['SS','Shared Services','GF','#4E769C',2,0,null,0],
- ['IE','Innovation & Erlebnisentwicklung','GF','#F2A900',3,0,null,0],
- ['CS','Corporate Services','GF','#115740',4,0,null,0],
+ ['MK','Marketing','GF','#79775F',1,0,null,0],
+ ['SS','Shared Services','GF','#79775F',2,0,null,0],
+ ['IE','Innovation & Erlebnisentwicklung','GF','#79775F',3,0,null,0],
+ ['CS','Corporate Services','GF','#79775F',4,0,null,0],
  ['PA','Partnerschaften','MK',null,1,0,1,0],
  ['SP','StraPa','PA',null,1,0,null,0],['ST','ST','PA',null,2,0,null,0],['ME','Merchandising','PA',null,3,0,null,0],
  ['CA','Campaigns','MK',null,2,0,2,0],
@@ -220,11 +220,8 @@ const DICT = {Kommunikation:'Kommuni'+SHY+'kation', Management:'Manage'+SHY+'men
 const hy = s => s.replace(/[A-Za-zÄÖÜäöüß]{9,}/g, w => DICT[w] ||
   w.replace(/^(.{4,}?)(management|entwicklung|assistenz|kommunikation|welten|projekte|märkte|schaften|wandern)$/, '$1'+SHY+'$2'));
 
-function textOn(hex){
-  if(!hex) return '#fff';
-  const n = parseInt(hex.slice(1),16), r = n>>16, g = (n>>8)&255, b = n&255;
-  return (0.299*r + 0.587*g + 0.114*b) > 150 ? '#1f1a00' : '#fff';
-}
+/* Granit-Familie: Beschriftung immer weiss auf Granit */
+const GRANIT = '#79775F', GRANIT_HOVER = '#666450';
 function sortPersons(a,b){
   if(a.rolle !== b.rolle) return a.rolle === 'leitung' ? -1 : 1;
   return ((share(b) ?? -1) - (share(a) ?? -1)) || ((a.sort ?? 0) - (b.sort ?? 0));
@@ -252,8 +249,6 @@ function buildModel(data){
   (data.personen || []).forEach(p => { const u = byId.get(p.einheit_id); if(u) u.persons.push(p); });
   const root = units.find(u => !u.parent);
   if(!root) throw new Error('Keine Einheiten gefunden.');
-  // Farbe vom Bereich erben
-  (function inherit(u, c){ u.farbe = u.farbe || c; u.kids.forEach(k => inherit(k, u.farbe)); })(root, root.farbe);
   return {root, byId};
 }
 
@@ -275,7 +270,7 @@ function render(mode){
   const {root} = MODEL;
   META = [];
   const ceoP = root.persons.filter(p => p.rolle === 'leitung').sort(sortPersons);
-  const ceoHtml = `<div class="ceo-row"><div class="ceo" style="background:#79775F;color:#fff">
+  const ceoHtml = `<div class="ceo-row"><div class="ceo" style="background:${GRANIT_HOVER};color:#fff">
       <b>${esc(ceoP[0]?.funktion || 'CEO')}</b><span>${ceoP.map(p => esc(fullName(p))).join(', ') || '&nbsp;'}</span></div></div>`;
 
   const bereiche = root.kids.map(b => {
@@ -294,7 +289,7 @@ function render(mode){
                : mode === 'stack' ? `repeat(${n},minmax(0,215px))` : 'minmax(0,340px)';
     const lead = b.persons.filter(p => p.rolle === 'leitung').sort(sortPersons);
     return `<section class="bereich" aria-label="${esc(b.name)}" style="${mode === 'wide' ? `flex:${n} 1 0` : ''}">
-      <div class="b-head" data-head="${esc(b.id)}" style="background:${esc(b.farbe || '#555')};color:${textOn(b.farbe)}">
+      <div class="b-head" data-head="${esc(b.id)}" style="background:${GRANIT};color:#fff">
         <h2>${esc(hy(b.name))}</h2>
         <div class="lead">${lead.map(nameHtml).join('<br>') || '&nbsp;'}</div>
       </div>
