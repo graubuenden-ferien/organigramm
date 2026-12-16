@@ -63,7 +63,7 @@
   .chart.stack .ceo-row,.chart.narrow .ceo-row{margin-bottom:26px}
 
   footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px;color:var(--muted);font-size:12px}
-  #status:empty{display:none}
+  #status:empty,footer:has(#status:empty){display:none}
   .loading{padding:60px 0;text-align:center;color:var(--muted);font-size:14px}
   .error{padding:16px;border:1px solid #E0DFD9;background:#F9F9F7;border-radius:0;color:#910013;font-size:14px}
 
@@ -99,7 +99,6 @@
 
   <footer>
     <span id="status" data-state="snapshot"></span>
-    <span>Graubünden Ferien</span>
   </footer>
 </div>
 
