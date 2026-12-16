@@ -60,7 +60,7 @@
   .chart.stack .bereiche,.chart.narrow .bereiche{flex-direction:column;gap:26px}
   .chart.stack .ceo-row,.chart.narrow .ceo-row{margin-bottom:26px}
 
-  footer{margin-top:20px;color:var(--muted);font-size:12px}
+  footer{margin-top:20px;color:var(--muted);font-size:13px}
   footer:has(#status:empty){display:none}
   .loading{padding:60px 0;text-align:center;color:var(--muted);font-size:14px}
   .error{padding:16px;border:1px solid #E0DFD9;background:#F9F9F7;border-radius:0;color:#910013;font-size:14px}
@@ -390,7 +390,7 @@ function drawLines(){
 }
 
 /* ================= Layout / Responsiveness ================= */
-const pickMode = w => w >= 1150 ? 'wide' : w >= 640 ? 'stack' : 'narrow';
+const pickMode = w => w >= 1280 ? 'wide' : w >= 640 ? 'stack' : 'narrow';
 
 function syncHeads(){
   const hs = [...chart.querySelectorAll('.b-head')];
@@ -405,7 +405,7 @@ function layout(){
   if(!MODEL) return;
   const w = chart.clientWidth;
   const mode = pickMode(w);
-  const fs = mode === 'wide' ? Math.min(13.5, Math.max(11, w / 116)) : 13;
+  const fs = mode === 'wide' ? Math.min(15, Math.max(12.5, w / 100)) : 15;
   chart.style.fontSize = fs.toFixed(2) + 'px';
   if(mode !== MODE){ MODE = mode; render(mode); }
   if(w !== lastW || true){ syncHeads(); }
