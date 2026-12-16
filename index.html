@@ -4,24 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Organigramm – Graubünden Ferien</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
+  /* GRF web fonts - loaded from graubuenden.ch */
+  @font-face{font-family:"CircularGraubuendenWeb";src:url("https://www.graubuenden.ch/themes/tonic/dist/fonts/CirculargraubuendenWeb-Book.woff2") format("woff2"),url("https://www.graubuenden.ch/themes/tonic/dist/fonts/CirculargraubuendenWeb-Book.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:"CircularGraubuendenWeb";src:url("https://www.graubuenden.ch/themes/tonic/dist/fonts/CirculargraubuendenWeb-Bold.woff2") format("woff2"),url("https://www.graubuenden.ch/themes/tonic/dist/fonts/CirculargraubuendenWeb-Bold.woff") format("woff");font-weight:600 700;font-style:normal;font-display:swap}
+  @font-face{font-family:"TheMix";src:url("https://www.graubuenden.ch/themes/tonic/dist/fonts/TheMix_500_.woff2") format("woff2"),url("https://www.graubuenden.ch/themes/tonic/dist/fonts/TheMix_500_.woff") format("woff");font-weight:400 500;font-style:normal;font-display:swap}
+  @font-face{font-family:"TheMix";src:url("https://www.graubuenden.ch/themes/tonic/dist/fonts/TheMix_700_.woff2") format("woff2"),url("https://www.graubuenden.ch/themes/tonic/dist/fonts/TheMix_700_.woff") format("woff");font-weight:600 700;font-style:normal;font-display:swap}
   :root{
-    --ink:#1f2d3a; --muted:#56636f; --panel:#f2f3f5; --card-line:#dde1e5; --line:#a9b1b9;
+    --font-circular:"CircularGraubuendenWeb","Circular Std","CircularStd","DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+    --font-mix:"TheMix","TheMixOsF","TheMix Plain","Alegreya Sans","Gill Sans","Trebuchet MS",sans-serif;
+    --ink:#191813; --muted:#474642; --panel:#F2F2F0; --card-line:#E0DFD9; --line:#A19E8C;
+    --granit:#79775F; --granit-hover:#666450;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
-  body{margin:0;font-family:"Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
+  body{margin:0;font-family:var(--font-circular);color:var(--ink);background:#fff}
   .page{max-width:1640px;margin:0 auto;padding:28px 28px 22px}
 
-  header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
-  h1{margin:0;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
-  .sub{color:var(--muted);font-size:15px;margin-top:6px}
-  .search{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
-  .search input{font:inherit;font-size:14px;padding:8px 12px;border:1px solid #c5cbd1;border-radius:6px;min-width:250px;color:var(--ink);background:#fff}
-  .search input:focus-visible{outline:2px solid #4F7399;outline-offset:1px}
+  header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+  .topline{margin:0;color:var(--ink);font-family:var(--font-circular);font-size:clamp(32px,3.6vw,42px);font-weight:700;letter-spacing:-.02em;line-height:1.24}
+  h1{margin:2px 0 0;color:var(--ink);font-family:var(--font-mix);font-size:clamp(32px,3.5vw,40px);font-weight:400;letter-spacing:0;line-height:1.25}
+  .search{display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:16px;color:var(--muted)}
+  .search input{font:inherit;font-size:16px;line-height:24px;padding:8px 12px;border:1px solid var(--granit);border-radius:0;min-width:250px;color:var(--ink);background:#fff}
+  .search input:focus-visible{outline:2px solid var(--granit-hover);outline-offset:2px}
 
   /* ---------- Chart ---------- */
   .chart{position:relative;font-size:12px;line-height:1.3}
@@ -29,21 +34,21 @@
   .lines path{fill:none;stroke:var(--line);stroke-width:1}
 
   .ceo-row{display:flex;justify-content:center;margin-bottom:34px}
-  .ceo{position:relative;z-index:2;min-width:13em;text-align:center;padding:.7em 1.6em .75em;border-radius:5px}
+  .ceo{position:relative;z-index:2;min-width:13em;text-align:center;padding:.7em 1.6em .75em;border-radius:0}
   .ceo b{display:block;font-size:.95em;font-weight:700;letter-spacing:.03em}
   .ceo span{display:block;font-size:1.2em;margin-top:.15em}
 
   .bereiche{display:flex;gap:12px;align-items:stretch}
   .bereich{display:flex;flex-direction:column;min-width:0}
-  .b-head{position:relative;z-index:2;border-radius:5px 5px 0 0;padding:.75em .8em .85em;text-align:center;
+  .b-head{position:relative;z-index:2;border-radius:0;padding:.75em .8em .85em;text-align:center;
           display:flex;flex-direction:column;justify-content:space-between;gap:.55em}
   .b-head h2{margin:0;font-size:1.17em;line-height:1.2;font-weight:700;text-wrap:balance}
   .b-head .lead{font-size:1.08em;line-height:1.3}
-  .b-body{flex:1;background:var(--panel);padding:22px 10px 16px;border-radius:0 0 4px 4px}
+  .b-body{flex:1;background:var(--panel);padding:22px 10px 16px;border-radius:0}
   .cols{display:grid;column-gap:14px;align-items:start}
   .col{display:flex;flex-direction:column;gap:12px;min-width:0}
 
-  .card{position:relative;z-index:2;background:#fff;border:1px solid var(--card-line);border-radius:4px;
+  .card{position:relative;z-index:2;background:#fff;border:1px solid var(--card-line);border-radius:0;
         padding:.62em .55em .68em;text-align:center;transition:opacity .15s, box-shadow .15s}
   .card h3{margin:0 0 .28em;font-size:1em;line-height:1.22;font-weight:700;text-wrap:balance;overflow-wrap:break-word}
   .card .p{font-size:.96em;color:var(--muted);line-height:1.32;text-wrap:balance;overflow-wrap:break-word}
@@ -51,21 +56,22 @@
   .card .vakant{font-style:italic}
   .nw{white-space:nowrap}
   .card.dim{opacity:.22}
-  .card.hit{box-shadow:0 0 0 2px #f2a900}
+  .card.hit{box-shadow:0 0 0 2px var(--granit-hover)}
 
   /* Modus: gestapelt (Tablet) / schmal (Handy) */
   .chart.stack .bereiche,.chart.narrow .bereiche{flex-direction:column;gap:26px}
   .chart.stack .ceo-row,.chart.narrow .ceo-row{margin-bottom:26px}
 
   footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px;color:var(--muted);font-size:12px}
-  #status[data-state="live"]::before{content:"● ";color:#2e8b57}
-  #status[data-state="snapshot"]::before{content:"● ";color:#d08a00}
+  #status:empty{display:none}
   .loading{padding:60px 0;text-align:center;color:var(--muted);font-size:14px}
-  .error{padding:16px;border:1px solid #e0b4b4;background:#fdf1f1;border-radius:6px;color:#8a2c2c;font-size:14px}
+  .error{padding:16px;border:1px solid #E0DFD9;background:#F9F9F7;border-radius:0;color:#910013;font-size:14px}
 
   @media (max-width:720px){
     .page{padding:18px 14px}
-    h1{font-size:27px}
+    header{margin-bottom:24px}
+    .topline{font-size:clamp(32px,9vw,40px)}
+    h1{font-size:clamp(30px,8vw,36px)}
     .search,.search input{width:100%;min-width:0}
   }
   @media print{
@@ -81,8 +87,8 @@
 <div class="page">
   <header>
     <div>
+      <p class="topline">So sind wir aufgestellt.</p>
       <h1>Organigramm</h1>
-      <div class="sub">Graubünden Ferien</div>
     </div>
     <label class="search">Person oder Einheit suchen
       <input id="q" type="search" placeholder="z. B. Martin oder Finanzen" autocomplete="off">
@@ -166,7 +172,7 @@ const SNAP_P = [
  ['SM','Romedi','Conradin','M',60,80,0,17],['SU','Romedi','Conradin','L',20,80,0,17],
  ['SM','Katrin','Wohner','M',40,40,0,18],['IT','Carla','Dopfer','L',null,null,0,19],
  ['NH','Claudio','Daguati','M',80,80,0,20],
- ['IM','Mik','Häfliger','L',null,null,0,21],['PE','Marc','Woodtli','L',80,80,0,22],
+ ['IM','Mik','Häfliger','L',null,null,0,21],['PE','Marc','Woodtli','L',90,90,0,22],
  ['SG','Manuela','Ruinatscha','L',60,60,0,23],['EW','Chantal','Derungs','L',50,50,0,24],
  ['UK','Luzi','Bürkli','L',null,null,0,25],['PR','Nadja','Cantieni','L',null,null,0,26],
  ['PR','Thalia','Wünsche','M',85,85,0,27],['PR','Marco','Hartmann','M',80,80,0,28],
@@ -175,7 +181,7 @@ const SNAP_P = [
  ['FI','Martin','Blaser','L',null,null,0,33],['PL','Silvia','Schneiter-Caduff','L',50,50,0,34],
  ['LE','Valerio','Casanova','M',null,null,'Lernende/r (1. LJ)',35],['LE','Livia','Gienal','M',null,null,'Lernende/r (2. LJ)',36],
  ['LE','Lynn','Peer','M',null,null,'Lernende/r (3. LJ)',37],['LE','Lynn','Inauen','M',null,null,'Praktikantin',38],
- ['BD','Tamara','Löffel-Jäger','L',80,80,0,39],['BD2','Brigitta','Jud','L',null,null,0,40]
+ ['BD','Tamara','Löffel-Jäger','L',85,85,0,39],['BD2','Brigitta','Jud','L',null,null,0,40]
 ];
 function snapshot(){
   return {
@@ -270,7 +276,7 @@ function render(mode){
   const {root} = MODEL;
   META = [];
   const ceoP = root.persons.filter(p => p.rolle === 'leitung').sort(sortPersons);
-  const ceoHtml = `<div class="ceo-row"><div class="ceo" style="background:${esc(root.farbe || '#c4c2bc')};color:${textOn(root.farbe || '#c4c2bc')}">
+  const ceoHtml = `<div class="ceo-row"><div class="ceo" style="background:#79775F;color:#fff">
       <b>${esc(ceoP[0]?.funktion || 'CEO')}</b><span>${ceoP.map(p => esc(fullName(p))).join(', ') || '&nbsp;'}</span></div></div>`;
 
   const bereiche = root.kids.map(b => {
@@ -446,7 +452,7 @@ document.getElementById('q').addEventListener('input', applySearch);
     return;
   }
   status.dataset.state = live ? 'live' : 'snapshot';
-  status.textContent = live ? 'Live-Daten aus Supabase' : 'Gespeicherter Stand (' + reason + ')';
+  status.textContent = live ? '' : 'Gespeicherter Stand (' + reason + ')';
 })();
 </script>
 </body>
