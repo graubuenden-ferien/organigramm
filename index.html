@@ -33,15 +33,17 @@
   h1{margin:0;color:var(--ink);font-family:var(--font-mix);font-size:clamp(32px,3.5vw,40px);font-weight:400;line-height:1.25}
 
   /* ---------- Chart ---------- */
-  .chart{position:relative;font-size:12px;line-height:1.3;--card-w:172px}
+  .chart{position:relative;font-size:12px;line-height:1.3;--card-w:172px;--col-gap:14px}
   .lines{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:visible}
   .lines path{fill:none;stroke:var(--line);stroke-width:1}
 
   .ceo-row{display:flex;justify-content:center;margin-bottom:34px}
-  .ceo{position:relative;z-index:2;min-width:13em;text-align:center;padding:.7em 1.6em .75em;
+  /* CEO-Kästchen: gleiche Breite und Schriftgrössen wie die Bereichsnamen */
+  .ceo{position:relative;z-index:2;width:var(--card-w);text-align:center;padding:.75em .8em .85em;
        background:var(--bg,var(--neutral));color:var(--fg,#fff)}
-  .ceo b{display:block;font-size:.95em;font-weight:700;letter-spacing:.03em}
-  .ceo span{display:block;font-size:1.2em;margin-top:.15em;white-space:nowrap}
+  .ceo b{display:block;font-size:1.17em;line-height:1.2;font-weight:700;letter-spacing:0}
+  .ceo span{display:block;font-size:1.04em;line-height:1.3;margin-top:.15em}
+  .chart.narrow .ceo{width:100%;max-width:22em}
 
   .bereiche{display:flex;gap:12px;align-items:stretch}
   /* Alle Karten gleich breit: Bereiche nehmen nur so viel Platz, wie ihre Spalten brauchen */
@@ -57,7 +59,7 @@
   .b-head .lead{font-size:1.04em;line-height:1.3}
   .b-head .lead .p{color:inherit}
   .b-body{flex:1;background:var(--area);border:1px solid var(--edge);padding:20px 10px 16px}
-  .cols{display:grid;column-gap:14px;align-items:start}
+  .cols{display:grid;column-gap:var(--col-gap);align-items:start}
   .col{display:flex;flex-direction:column;gap:12px;min-width:0}
 
   .card{position:relative;z-index:2;padding:.62em .55em .68em;text-align:center;
@@ -379,7 +381,8 @@ function render(mode){
     const tmpl = mode === 'narrow' ? 'minmax(0,1fr)' : `repeat(${n},var(--card-w))`;
     const lead = b.persons.filter(p => p.rolle === 'leitung').sort(sortPersons);
     const col = colorOf(b);
-    return `<section class="bereich" aria-label="${esc(b.name)}" style="--col:${col};--on:${onColor(col)}">
+    const wStyle = mode === 'wide' ? `width:calc(${n} * var(--card-w) + ${Math.max(0, n - 1)} * var(--col-gap));` : '';
+    return `<section class="bereich" aria-label="${esc(b.name)}" style="${wStyle}--col:${col};--on:${onColor(col)}">
       <div class="b-head" data-head="${esc(b.id)}">
         <h2 data-raw="${esc(b.name)}"></h2>
         <div class="lead">${lead.map(p => personHtml(p, b)).join('') || '&nbsp;'}</div>
