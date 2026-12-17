@@ -6,55 +6,72 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Organigramm – Graubünden Ferien</title>
 <style>
-  /* GRF web fonts - absolute URL, funktioniert auch bei Einbettung ausserhalb von repos.graubuenden.ch */
+  /* GRF web fonts aus der GitHub-Organisation (repos.graubuenden.ch/fonts), Fallback DM Sans */
   @font-face{font-family:"CircularGraubuendenWeb";src:url("https://repos.graubuenden.ch/fonts/CirculargraubuendenWeb-Book.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
   @font-face{font-family:"CircularGraubuendenWeb";src:url("https://repos.graubuenden.ch/fonts/CirculargraubuendenWeb-Bold.woff2") format("woff2");font-weight:600 700;font-style:normal;font-display:swap}
   @font-face{font-family:"TheMix";src:url("https://repos.graubuenden.ch/fonts/TheMix_500_.woff2") format("woff2");font-weight:400 500;font-style:normal;font-display:swap}
   @font-face{font-family:"TheMix";src:url("https://repos.graubuenden.ch/fonts/TheMix_700_.woff2") format("woff2");font-weight:600 700;font-style:normal;font-display:swap}
+
   :root{
-    --font-circular:"CircularGraubuendenWeb","Circular Std","CircularStd","DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-    --font-mix:"TheMix","TheMixOsF","TheMix Plain","Alegreya Sans","Gill Sans","Trebuchet MS",sans-serif;
-    --ink:#191813; --muted:#474642; --line:#A19E8C;
-    /* Eine Farbe: Granit (CEO und Bereichsköpfe), Karten weiss */
-    --granit:#79775F; --granit-hover:#666450;
-    --granit-50:#C0BFB2; --granit-25:#E0DFD9; --granit-10:#F2F2F0;
+    --font-circular:"CircularGraubuendenWeb","DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+    --font-mix:"TheMix","DM Sans",system-ui,sans-serif;
+    /* Farben nach GRF Evolution Styleguide (Granit-Familie für Text, Linien, Flächen) */
+    --ink:#191813;        /* GRF black, Schrift */
+    --muted:#474642;      /* GRF black 80 %, Personennamen / Sekundärtext */
+    --line:#A19E8C;       /* Granit 75 %, Verbindungslinien */
+    --area:#F9F9F7;       /* Granit 5 %, Abteilungsfläche */
+    --edge:#E0DFD9;       /* Granit 25 %, Kartenrand */
+    --neutral:#79775F;    /* Granit, Fallback */
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{margin:0;font-family:var(--font-circular);color:var(--ink);background:#fff}
-  .page{max-width:1640px;margin:0 auto;padding:28px 28px 22px}
+  .page{max-width:1640px;margin:0 auto;padding:26px 26px 20px}
 
-  header{margin-bottom:32px}
-  .topline{margin:0;color:var(--ink);font-family:var(--font-circular);font-size:clamp(32px,3.6vw,42px);font-weight:700;letter-spacing:-.02em;line-height:1.24}
-  h1{margin:2px 0 0;color:var(--ink);font-family:var(--font-mix);font-size:clamp(32px,3.5vw,40px);font-weight:400;letter-spacing:0;line-height:1.25}
+
+  header{margin-bottom:30px}
+  h1{margin:0;color:var(--ink);font-family:var(--font-mix);font-size:clamp(32px,3.5vw,40px);font-weight:400;line-height:1.25}
 
   /* ---------- Chart ---------- */
-  .chart{position:relative;font-size:12px;line-height:1.3}
+  .chart{position:relative;font-size:12px;line-height:1.3;--card-w:172px}
   .lines{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:visible}
   .lines path{fill:none;stroke:var(--line);stroke-width:1}
 
   .ceo-row{display:flex;justify-content:center;margin-bottom:34px}
-  .ceo{position:relative;z-index:2;min-width:13em;text-align:center;padding:.7em 1.6em .75em;border-radius:0;background:var(--granit);color:#fff}
+  .ceo{position:relative;z-index:2;min-width:13em;text-align:center;padding:.7em 1.6em .75em;
+       background:var(--bg,var(--neutral));color:var(--fg,#fff)}
   .ceo b{display:block;font-size:.95em;font-weight:700;letter-spacing:.03em}
-  .ceo span{display:block;font-size:1.2em;margin-top:.15em}
+  .ceo span{display:block;font-size:1.2em;margin-top:.15em;white-space:nowrap}
 
   .bereiche{display:flex;gap:12px;align-items:stretch}
+  /* Alle Karten gleich breit: Bereiche nehmen nur so viel Platz, wie ihre Spalten brauchen */
+  .chart.wide .bereiche{justify-content:space-between}
+  .chart.wide .bereich{flex:0 0 auto}
+  .chart.wide{--card-w:clamp(130px,10.4vw,172px)}
+  .chart.stack{--card-w:170px}
   .bereich{display:flex;flex-direction:column;min-width:0}
-  .b-head{position:relative;z-index:2;border-radius:0;padding:.75em .8em .85em;text-align:center;background:var(--granit);color:#fff;
-          display:flex;flex-direction:column;justify-content:space-between;gap:.55em}
-  .b-head h2{margin:0;font-size:1.17em;line-height:1.2;font-weight:700;text-wrap:balance}
-  .b-head .lead{font-size:1.08em;line-height:1.3}
-  .b-body{flex:1;background:#fff;border:1px solid var(--granit-25);padding:22px 10px 16px;border-radius:0}
+  .b-head{position:relative;z-index:2;padding:.75em .8em .85em;text-align:center;
+          background:var(--col,var(--neutral));color:var(--on,#fff);
+          display:flex;flex-direction:column;justify-content:space-between;gap:.5em}
+  .b-head h2{margin:0;font-size:1.17em;line-height:1.2;font-weight:700;overflow-wrap:break-word}
+  .b-head .lead{font-size:1.04em;line-height:1.3}
+  .b-head .lead .p{color:inherit}
+  .b-body{flex:1;background:var(--area);border:1px solid var(--edge);padding:20px 10px 16px}
   .cols{display:grid;column-gap:14px;align-items:start}
   .col{display:flex;flex-direction:column;gap:12px;min-width:0}
 
-  .card{position:relative;z-index:2;border-radius:0;padding:.62em .55em .68em;text-align:center;background:#fff;border:1px solid var(--granit-25)}
-  .card h3{margin:0 0 .28em;font-size:1em;line-height:1.22;font-weight:700;text-wrap:balance;overflow-wrap:break-word}
-  .card .p{font-size:.96em;color:var(--muted);line-height:1.32;text-wrap:balance;overflow-wrap:break-word}
+  .card{position:relative;z-index:2;padding:.62em .55em .68em;text-align:center;
+        background:#fff;border:1px solid var(--edge);min-width:0}
+  .card h3{margin:0 0 .3em;font-size:1em;line-height:1.22;font-weight:700;overflow-wrap:break-word}
+  .card .p{font-size:.96em;color:var(--muted);line-height:1.3}
   .card.notitle{padding-top:.7em}
   .card .vakant{font-style:italic}
-  .nw{white-space:nowrap}
-  .fn{display:block;font-size:.9em}
+  .p{min-width:0}
+  /* Namen: alle gleich gross. Passt eine Zeile nicht, bricht nur der Nachname um. */
+  .p .nm .vn,.p .nm .nn{white-space:nowrap}
+  .p .tag{white-space:nowrap}
+  .p .tag.block{display:block;white-space:normal;font-size:.84em;line-height:1.18;margin-top:.08em}
+  .p .fn{display:block;white-space:normal;font-size:.9em}
 
   /* Modus: gestapelt (Tablet) / schmal (Handy) */
   .chart.stack .bereiche,.chart.narrow .bereiche{flex-direction:column;gap:26px}
@@ -63,12 +80,11 @@
   footer{margin-top:20px;color:var(--muted);font-size:13px}
   footer:has(#status:empty){display:none}
   .loading{padding:60px 0;text-align:center;color:var(--muted);font-size:14px}
-  .error{padding:16px;border:1px solid #E0DFD9;background:#F9F9F7;border-radius:0;color:#910013;font-size:14px}
+  .error{padding:16px;border:1px solid var(--edge);background:var(--area);color:#910013;font-size:14px}
 
   @media (max-width:720px){
     .page{padding:18px 14px}
     header{margin-bottom:24px}
-    .topline{font-size:clamp(32px,9vw,40px)}
     h1{font-size:clamp(30px,8vw,36px)}
   }
   @media print{
@@ -77,39 +93,55 @@
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
 </style>
+
 </head>
 <body>
 <div class="page">
   <header>
-    <p class="topline">So sind wir aufgestellt.</p>
     <h1>Organigramm</h1>
   </header>
 
   <main id="chart" class="chart" aria-live="polite"><div class="loading">Organigramm wird geladen …</div></main>
 
-  <footer>
-    <span id="status" data-state="snapshot"></span>
-  </footer>
+  <footer><span id="status" data-state="snapshot"></span></footer>
 </div>
 
 <script>
 /* ================= Konfiguration ================= */
 const CONFIG = {
   url: 'https://buancuvsjxokxijbnrxi.supabase.co',
-  // Öffentlicher "anon"/"publishable" Key (Supabase: Project Settings > API Keys).
-  // Darf im HTML stehen. NIEMALS den service_role Key eintragen.
   anonKey: 'sb_publishable_SOw8SiWgP7NQ2mr_MI0j5w_tdMsADsF',
   schema: 'organigramm'
 };
 
+/* Bereichsfarben = Sekundärfarben des GRF Evolution Styleguide: Abendrot, Honiggelb, Eisblau, Waldgrün; CEO = Granit 50 % */
+const PAL = {
+  'Graubünden Ferien':'#C0BFB2',
+  'Marketing':'#A45248',
+  'Shared Services':'#F2A900',
+  'Innovation & Erlebnisentwicklung':'#4E769C',
+  'Corporate Services':'#115740'
+};
+const NEUTRAL = '#79775F';
+const colorOf = u => (u.farbe && String(u.farbe).toUpperCase() !== NEUTRAL) ? u.farbe : (PAL[u.name] || NEUTRAL);
+/* Schriftfarbe passend zur Hintergrundhelligkeit (WCAG-Kontrast) */
+function onColor(hex){
+  const h = String(hex || '').replace('#','');
+  if(h.length !== 6) return '#FFFFFF';
+  const c = [0,2,4].map(i => parseInt(h.substr(i,2),16) / 255)
+                   .map(v => v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4));
+  const L = 0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2];
+  return L > 0.35 ? '#191813' : '#FFFFFF';
+}
+
 /* ============ Gespeicherter Stand (Fallback ohne Live-Verbindung) ============
    Einheit: [id, name, parent, farbe, sortierung, vakant, spalte, titel_ausblenden] */
 const SNAP_U = [
- ['GF','Graubünden Ferien',null,'#79775F',0,0,null,0],
- ['MK','Marketing','GF','#79775F',1,0,null,0],
- ['SS','Shared Services','GF','#79775F',2,0,null,0],
- ['IE','Innovation & Erlebnisentwicklung','GF','#79775F',3,0,null,0],
- ['CS','Corporate Services','GF','#79775F',4,0,null,0],
+ ['GF','Graubünden Ferien',null,null,0,0,null,0],
+ ['MK','Marketing','GF',null,1,0,null,0],
+ ['SS','Shared Services','GF',null,2,0,null,0],
+ ['IE','Innovation & Erlebnisentwicklung','GF',null,3,0,null,0],
+ ['CS','Corporate Services','GF',null,4,0,null,0],
  ['PA','Partnerschaften','MK',null,1,0,1,0],
  ['SP','StraPa','PA',null,1,0,null,0],['ST','ST','PA',null,2,0,null,0],['ME','Merchandising','PA',null,3,0,null,0],
  ['CA','Campaigns','MK',null,2,0,2,0],
@@ -146,31 +178,34 @@ const SNAP_P = [
  ['GF','Martin','Vincenz','L',null,null,'CEO',1],['CS','Martin','Vincenz','L',null,null,'Leitung Corporate Services',1],
  ['MK','Yves','Luetolf','L',90,90,'Leitung Marketing',2],['SS','Kerstin','Sigron','L',60,60,'Leitung Shared Services',3],
  ['IE','Patrick','Dreher','L',null,null,'Leitung Innovation & Erlebnisentwicklung',4],
- ['PA','Karin','Raimondo','L',null,60,0,5],['SP','Karin','Raimondo','L',null,60,0,5],['TR','Karin','Raimondo','L',null,60,0,5],
- ['CA','Marc','Held','L',null,null,0,6],['FA','Marc','Held','L',null,null,0,6],['EN','Marc','Held','L',null,null,0,6],
- ['CO','Ralph','Triet','L',null,null,0,7],
- ['SP','Antonella','Klee','L',null,80,0,8],['ST','Antonella','Klee','L',null,80,0,8],
- ['ME','Antonella','Klee','L',null,80,0,8],['GO','Antonella','Klee','L',null,80,0,8],
- ['BI','Mike','Frei','L',90,90,0,9],['DM','Stephanie','Gram','L',null,null,0,10],
- ['WW','Karin','Furger','L',30,50,0,11],['NH','Karin','Furger','M',20,50,0,11],
- ['CC','Sara','Ragettli','L',null,null,0,12],
- ['MD','Flavia','Gsell','L',40,100,0,13],['MB','Flavia','Gsell','L',60,100,0,13],
- ['SM','Ramona','Caflisch','M',50,100,0,14],['FT','Ramona','Caflisch','L',30,100,0,14],['AU','Ramona','Caflisch','L',20,100,0,14],
- ['SV','Theresa','Ecoffey','L',70,70,0,15],
- ['PS','Tatjana','Marti','L',20,100,0,16],['SM','Tatjana','Marti','M',20,100,0,16],['KA','Tatjana','Marti','L',60,100,0,16],
- ['SM','Romedi','Conradin','M',60,80,0,17],['SU','Romedi','Conradin','L',20,80,0,17],
- ['SM','Katrin','Wohner','M',40,40,0,18],['IT','Carla','Dopfer','L',null,null,0,19],
- ['NH','Claudio','Daguati','M',80,80,0,20],
- ['IM','Mik','Häfliger','L',null,null,0,21],['PE','Marc','Woodtli','L',90,90,0,22],
- ['SG','Manuela','Ruinatscha','L',60,60,0,23],['EW','Chantal','Derungs','L',50,50,0,24],
- ['UK','Luzi','Bürkli','L',null,null,0,25],['PR','Nadja','Cantieni','L',null,null,0,26],
- ['PR','Thalia','Wünsche','M',85,85,0,27],['PR','Marco','Hartmann','M',80,80,0,28],
- ['PR','Cornelia','Schnell','M',50,50,0,29],['PR','Rebecca','Stocker','M',null,null,'Praktikantin Erlebnis-PR',30],
- ['DA','Barbara','Dobson','L',null,null,0,31],['PM','Claudia','Markoff Schmied','L',80,80,0,32],
- ['FI','Martin','Blaser','L',null,null,0,33],['PL','Silvia','Schneiter-Caduff','L',50,50,0,34],
+ ['PA','Karin','Raimondo','L',null,60,'Partnerschaften',5],['SP','Karin','Raimondo','L',null,60,'StraPa',5],
+ ['TR','Karin','Raimondo','L',null,60,'Touring / Romandie',5],
+ ['CA','Marc','Held','L',null,null,'Campaigns',6],['FA','Marc','Held','L',null,null,'Familien',6],['EN','Marc','Held','L',null,null,'Enavant',6],
+ ['CO','Ralph','Triet','L',null,null,'Content',7],
+ ['SP','Antonella','Klee','L',null,80,'StraPa',8],['ST','Antonella','Klee','L',null,80,'ST',8],
+ ['ME','Antonella','Klee','L',null,80,'Merchandising',8],['GO','Antonella','Klee','L',null,80,'Golf',8],
+ ['BI','Mike','Frei','L',90,90,'Bike / Gravel / Nordic',9],['DM','Stephanie','Gram','L',null,null,'Digital Marketing',10],
+ ['WW','Karin','Furger','L',30,50,'Weitwandern / Spezialprojekte',11],['NH','Karin','Furger','M',20,50,'Nachhaltigkeit',11],
+ ['CC','Sara','Ragettli','L',null,null,'Content & CRM',12],
+ ['MD','Flavia','Gsell','L',40,100,'Media',13],['MB','Flavia','Gsell','L',60,100,'Mein Bergdorf / Skitouren',13],
+ ['SM','Ramona','Caflisch','M',50,100,'Service Management',14],['FT','Ramona','Caflisch','L',30,100,'Fairtrail',14],['AU','Ramona','Caflisch','L',20,100,'Ausbildung',14],
+ ['SV','Theresa','Ecoffey','L',70,70,'Services, Stv. CSO',15],
+ ['PS','Tatjana','Marti','L',20,100,'Projektassistenz',16],['SM','Tatjana','Marti','M',20,100,'Service Management',16],['KA','Tatjana','Marti','L',60,100,'Key Account Management und Kommunikation',16],
+ ['SM','Romedi','Conradin','M',60,80,'Service Management',17],['SU','Romedi','Conradin','L',20,80,'Support Management',17],
+ ['SM','Katrin','Wohner','M',40,40,'Service Management',18],['IT','Carla','Dopfer','L',null,null,'Support & IT',19],
+ ['NH','Claudio','Daguati','M',80,80,'Nachhaltigkeit',20],
+ ['IM','Mik','Häfliger','L',null,null,'Innovationsmanagement',21],['PE','Marc','Woodtli','L',90,90,'Produktentwicklung',22],
+ ['SG','Manuela','Ruinatscha','L',60,60,'Segmentmanagement',23],
+ ['EW','Chantal','Derungs','M',40,40,'Erlebniswelten',24],['IE','Chantal','Derungs','M',null,null,'Erlebniswelten',24],
+ ['UK','Luzi','Bürkli','L',null,null,'Unternehmenskommunikation',25],['PR','Nadja','Cantieni','L',null,null,'Erlebnis-PR',26],
+ ['PR','Thalia','Wünsche','M',85,85,'Erlebnis-PR',27],['PR','Marco','Hartmann','M',80,80,'Erlebnis-PR',28],
+ ['PR','Cornelia','Schnell','M',50,50,'Erlebnis-PR',29],['PR','Rebecca','Stocker','M',null,null,'Praktikantin Erlebnis-PR',30],
+ ['DA','Barbara','Dobson','L',null,null,'Direktionsassistenz',31],['PM','Claudia','Markoff Schmied','L',80,80,'Projektmanagement',32],
+ ['FI','Martin','Blaser','L',null,null,'Finanzen',33],['PL','Silvia','Schneiter-Caduff','L',50,50,'Personal',34],
  ['LE','Valerio','Casanova','M',null,null,'Lernende/r (1. LJ)',35],['LE','Livia','Gienal','M',null,null,'Lernende/r (2. LJ)',36],
  ['LE','Lynn','Peer','M',null,null,'Lernende/r (3. LJ)',37],['LE','Lynn','Inauen','M',null,null,'Praktikantin',38],
- ['BD','Tamara','Löffel-Jäger','L',85,85,0,39],['BD2','Brigitta','Jud','L',null,null,0,40]
+ ['BD','Tamara','Löffel-Jäger','L',85,85,'Business Development Fernmärkte',39],['BD2','Brigitta','Jud','L',null,null,'Business Development Fernmärkte',40],
+ ['DS','Gianluca','Semadeni','M',null,null,null,41]
 ];
 function snapshot(){
   return {
@@ -205,34 +240,93 @@ const fullName = p => p.vorname + ' ' + p.nachname;
 
 /* Saubere Trennstellen für lange deutsche Komposita (weiches Trennzeichen) */
 const SHY = '\u00AD';
-const DICT = {Kommunikation:'Kommuni'+SHY+'kation', Management:'Manage'+SHY+'ment', Nachhaltigkeit:'Nach'+SHY+'haltigkeit',
-              Merchandising:'Merchan'+SHY+'dising', Skitouren:'Ski'+SHY+'touren'};
-const hy = s => s.replace(/[A-Za-zÄÖÜäöüß]{9,}/g, w => DICT[w] ||
-  w.replace(/^(.{4,}?)(management|entwicklung|assistenz|kommunikation|welten|projekte|märkte|schaften|wandern)$/, '$1'+SHY+'$2'));
+const DICT = {
+  'Unternehmenskommunikation':'Unternehmens'+SHY+'kommunikation',
+  'Erlebnisentwicklung':'Erlebnis'+SHY+'entwicklung',
+  'Innovationsmanagement':'Innovations'+SHY+'management',
+  'Produktentwicklung':'Produkt'+SHY+'entwicklung',
+  'Segmentmanagement':'Segment'+SHY+'management',
+  'Projektmanagement':'Projekt'+SHY+'management',
+  'Projektassistenz':'Projekt'+SHY+'assistenz',
+  'Direktionsassistenz':'Direktions'+SHY+'assistenz',
+  'Nachhaltigkeit':'Nachhaltig'+SHY+'keit',
+  'Merchandising':'Merchan'+SHY+'dising',
+  'Partnerschaften':'Partner'+SHY+'schaften',
+  'Erlebniswelten':'Erlebnis'+SHY+'welten',
+  'Skitouren':'Ski'+SHY+'touren',
+  'Spezialprojekte':'Spezial'+SHY+'projekte'
+};
+const hy = s => s.replace(/[A-Za-zÄÖÜäöüß]{9,}/g, w => DICT[w] || w);
 
 function sortPersons(a,b){
   if(a.rolle !== b.rolle) return a.rolle === 'leitung' ? -1 : 1;
   return ((share(b) ?? -1) - (share(a) ?? -1)) || ((a.sort ?? 0) - (b.sort ?? 0));
 }
-/* Klammer hinter dem Namen: Pensum in dieser Einheit, bei Mehrfachzuordnung "von Gesamtpensum" */
+
+/* Pensum-Klammer: immer der Original-Prozentsatz der Zuordnung, nie "x % von y %" */
 function tagFor(p){
   const f = p.funktion || '';
   const lj = /\((\d\.\s*LJ)\)/.exec(f);
   if(lj) return '(' + lj[1] + ')';
   if(/praktikant/i.test(f)) return '(Praktikantin)';
   const s = share(p);
-  if(s == null) return '';
-  if(p.pensum != null && p.pensum_gesamt != null && p.pensum !== p.pensum_gesamt)
-    return '(' + fmt(p.pensum) + '% von ' + fmt(p.pensum_gesamt) + '%)';
+  if(s == null) return '';                       /* 100 % wird nicht angezeigt */
   return '(' + fmt(s) + '%)';
 }
-/* Funktion als eigene Zeile, ausser sie steht schon im Titel oder in der Klammer */
-function fnHtml(p){
+/* Vergleichsform für Funktions- und Einheitentexte (Satzzeichen/Mehrfachleerzeichen egal) */
+const normWords = s => String(s || '').toLowerCase()
+  .replace(/[^a-zäöüß0-9]+/g, ' ').trim().split(' ').filter(Boolean).sort().join(' ');
+
+/* Funktion nur anzeigen, wenn sie nicht bloss den Einheitentitel wiederholt */
+function fnHtml(p, unit){
   const f = p.funktion || '';
-  if(!f || /\(\d\.\s*LJ\)|praktikant|^leitung|^ceo$/i.test(f)) return '';
+  if(!f) return '';
+  if(/\(\d\.\s*LJ\)|praktikant|^leitung|^ceo$/i.test(f)) return '';
+  const fn = normWords(f);
+  if(!fn) return '';
+  if(unit && fn === normWords(unit.name)) return '';
   return `<span class="fn">${esc(f)}</span>`;
 }
-const nameHtml = p => { const t = tagFor(p); return esc(fullName(p)) + (t ? `<span class="nw">\u00a0${esc(t)}</span>` : '') + fnHtml(p); };
+/* Name: eine Zeile, wenn es passt; sonst rutscht der Nachname auf die zweite Zeile */
+function personHtml(p, unit){
+  const t = tagFor(p);
+  const own = t.length > 10;
+  const tag = t ? `<span class="tag${own ? ' block' : ''}">${own ? '' : ' '}${esc(t)}</span>` : '';
+  const name = `<span class="nm"><span class="vn">${esc(p.vorname)}</span> <span class="nn">${esc(p.nachname)}</span></span>`;
+  return `<div class="p">${name}${tag}${fnHtml(p, unit)}</div>`;
+}
+
+/* ================= Textumbruch ================= */
+/* Einheiten: " / " trennt Varianten. Passt eine Variante nicht mehr auf die Zeile,
+   wird am Zeilenende ohne Schrägstrich umbrochen. */
+const _ctx = document.createElement('canvas').getContext('2d');
+const fontOf = el => { const cs = getComputedStyle(el); return `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; };
+const tw = (text, el) => { _ctx.font = fontOf(el); return _ctx.measureText(text).width; };
+
+function wrapTitle(el){
+  const raw = el.dataset.raw;
+  if(!raw) return;
+  const cs = getComputedStyle(el);
+  const avail = el.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0) - 1;
+  const segs = raw.split(/\s*(?:\/|\s{2,})\s*/).map(s => s.trim()).filter(Boolean);
+  if(segs.length < 2){ el.innerHTML = esc(hy(raw)); return; }
+  const toks = [];
+  segs.forEach(seg => seg.split(/\s+/).forEach((wd,i) => toks.push({wd, newSeg: i === 0})));
+  const lines = []; let cur = '';
+  toks.forEach(t => {
+    if(!cur){ cur = t.wd; return; }
+    const cand = cur + (t.newSeg ? ' / ' : ' ') + t.wd;
+    if(tw(cand, el) <= avail) cur = cand;
+    else { lines.push(cur); cur = t.wd; }
+  });
+  if(cur) lines.push(cur);
+  el.innerHTML = lines.map(l => esc(hy(l))).join('<br>');
+}
+function wrapTitles(){
+  chart.querySelectorAll('h2[data-raw], h3[data-raw]').forEach(wrapTitle);
+}
+/* Personenname: kein Verkleinern mehr – gleiche Schriftgrösse für alle,
+   Umbruch nur zwischen Vor- und Nachname (CSS) */
 
 /* ================= Modell ================= */
 let MODEL = null, MODE = null, META = [], CARD = new Map();
@@ -251,23 +345,23 @@ function buildModel(data){
 }
 
 /* ================= Rendering ================= */
-/* depth 1 = direkt unter dem Bereich, 2 und tiefer = untergeordnete Einheiten */
-function cardHtml(u, depth){
+function cardHtml(u){
   const ps = u.persons.slice().sort(sortPersons);
   const body = ps.length
-    ? ps.map(p => `<div class="p">${nameHtml(p)}</div>`).join('')
+    ? ps.map(p => personHtml(p, u)).join('')
     : `<div class="p vakant">${u.vakant ? 'vakant' : '–'}</div>`;
-  const title = u.titel_aus ? '' : `<h3>${esc(hy(u.name))}</h3>`;
+  const title = u.titel_aus ? '' : `<h3 data-raw="${esc(u.name)}"></h3>`;
   const cls = 'card' + (u.titel_aus ? ' notitle' : '');
   return `<article class="${cls}" data-id="${esc(u.id)}">${title}${body}</article>`;
 }
-const dfsCards = (u, depth) => cardHtml(u, depth) + u.kids.map(k => dfsCards(k, depth + 1)).join('');
+const dfsCards = u => cardHtml(u) + u.kids.map(dfsCards).join('');
 
 function render(mode){
   const {root} = MODEL;
   META = [];
   const ceoP = root.persons.filter(p => p.rolle === 'leitung').sort(sortPersons);
-  const ceoHtml = `<div class="ceo-row"><div class="ceo">
+  const ceoCol = colorOf(root);
+  const ceoHtml = `<div class="ceo-row"><div class="ceo" style="--bg:${ceoCol};--fg:${onColor(ceoCol)}">
       <b>${esc(ceoP[0]?.funktion || 'CEO')}</b><span>${ceoP.map(p => esc(fullName(p))).join(', ') || '&nbsp;'}</span></div></div>`;
 
   const bereiche = root.kids.map(b => {
@@ -282,17 +376,17 @@ function render(mode){
     }
     META.push({id:b.id, cols:cols.map(c => c.map(k => k.id))});
     const n = Math.max(1, cols.length);
-    const tmpl = mode === 'wide' ? `repeat(${n},minmax(0,1fr))`
-               : mode === 'stack' ? `repeat(${n},minmax(0,215px))` : 'minmax(0,340px)';
+    const tmpl = mode === 'narrow' ? 'minmax(0,1fr)' : `repeat(${n},var(--card-w))`;
     const lead = b.persons.filter(p => p.rolle === 'leitung').sort(sortPersons);
-    return `<section class="bereich" aria-label="${esc(b.name)}" style="${mode === 'wide' ? `flex:${n} 1 0` : ''}">
+    const col = colorOf(b);
+    return `<section class="bereich" aria-label="${esc(b.name)}" style="--col:${col};--on:${onColor(col)}">
       <div class="b-head" data-head="${esc(b.id)}">
-        <h2>${esc(hy(b.name))}</h2>
-        <div class="lead">${lead.map(nameHtml).join('<br>') || '&nbsp;'}</div>
+        <h2 data-raw="${esc(b.name)}"></h2>
+        <div class="lead">${lead.map(p => personHtml(p, b)).join('') || '&nbsp;'}</div>
       </div>
       <div class="b-body" data-body="${esc(b.id)}">
         <div class="cols" style="grid-template-columns:${tmpl};justify-content:center">
-          ${cols.map(c => `<div class="col">${c.map(k => dfsCards(k, 1)).join('')}</div>`).join('')}
+          ${cols.map(c => `<div class="col">${c.map(dfsCards).join('')}</div>`).join('')}
         </div>
       </div>
     </section>`;
@@ -304,9 +398,9 @@ function render(mode){
 }
 
 /* ================= Verbindungslinien (aus echten Kartenpositionen berechnet) ================= */
-const HALF = 7;     // halber Spaltenabstand -> Linie mittig in der Lücke
-const BUS = 10;     // Abstand Sammelschiene unter dem Bereichskopf
-const VGAP = 12;    // vertikaler Kartenabstand
+const HALF = 7;
+const BUS = 10;
+const VGAP = 12;
 
 function drawLines(){
   const svg = chart.querySelector('svg.lines');
@@ -326,10 +420,10 @@ function drawLines(){
     const p = card(u.id);
     if(ks.length === 1){
       const k = card(ks[0].id);
-      if(ks[0].titel_aus){                      // Klammer rechts (z. B. Lernende)
+      if(ks[0].titel_aus){
         const x = p.r + HALF;
         seg(p.r,p.cy,x,p.cy); seg(x,p.cy,x,k.cy); seg(x,k.cy,k.r,k.cy);
-      } else seg(p.cx,p.b,p.cx,k.t);            // direkt darunter
+      } else seg(p.cx,p.b,p.cx,k.t);
     } else {
       const s = depth % 2 ? opp(side) : side;
       const sx = s === 'left' ? p.l - HALF : p.r + HALF;
@@ -341,7 +435,6 @@ function drawLines(){
     ks.forEach(k => drawKids(k, side, depth + 1));
   }
 
-  // CEO -> Bereiche
   const ceoEl = chart.querySelector('.ceo');
   const heads = META.map(m => box(chart.querySelector(`[data-head="${CSS.escape(m.id)}"]`)));
   if(ceoEl && heads.length){
@@ -354,7 +447,6 @@ function drawLines(){
     } else seg(ceo.cx,ceo.b,ceo.cx,heads[0].t);
   }
 
-  // Bereich -> Einheiten
   META.forEach((m, i) => {
     if(!m.cols.length) return;
     const head = heads[i];
@@ -408,13 +500,13 @@ function layout(){
   const fs = mode === 'wide' ? Math.min(15, Math.max(12.5, w / 100)) : 15;
   chart.style.fontSize = fs.toFixed(2) + 'px';
   if(mode !== MODE){ MODE = mode; render(mode); }
-  if(w !== lastW || true){ syncHeads(); }
+  wrapTitles();
+  syncHeads();
   lastW = w;
   drawLines();
 }
 const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(layout); };
 new ResizeObserver(schedule).observe(chart);
-window.matchMedia('print').addEventListener?.('change', schedule);
 window.addEventListener('beforeprint', layout);
 
 /* ================= Start ================= */
