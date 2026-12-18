@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<script>try{if(window.self!==window.top)document.documentElement.classList.add("embedded")}catch(e){document.documentElement.classList.add("embedded")}</script>
 <title>Organigramm – Graubünden Ferien</title>
 <style>
   /* GRF web fonts aus der GitHub-Organisation (repos.graubuenden.ch/fonts), Fallback DM Sans */
@@ -24,6 +25,8 @@
     --neutral:#79775F;    /* Granit, Fallback */
   }
   *{box-sizing:border-box}
+  /* Im iFrame der Website: kein eigener Scrollbalken. Er veraenderte die Breite und loeste Neuberechnungen (Zittern) aus. */
+  html.embedded,html.embedded body{overflow:hidden}
   html{-webkit-text-size-adjust:100%}
   body{margin:0;font-family:var(--font-circular);color:var(--ink);background:#fff}
   .page{max-width:1640px;margin:0 auto;padding:26px 26px 20px}
@@ -80,6 +83,15 @@
   .chart.stack .bereiche,.chart.narrow .bereiche{flex-direction:column;gap:26px}
   .chart.stack .ceo-row,.chart.narrow .ceo-row{margin-bottom:26px}
 
+  /* Handy: Bereiche einklappbar */
+  .chart.narrow .bereiche{gap:12px}
+  .chart.narrow .b-head{cursor:pointer;padding-left:2.6em;padding-right:2.6em;-webkit-tap-highlight-color:transparent}
+  .chart.narrow .b-head::after{content:"";position:absolute;right:1.1em;top:1.3em;width:.55em;height:.55em;
+    border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+  .chart.narrow .b-head[aria-expanded="true"]::after{transform:rotate(-135deg);top:1.5em}
+  .chart.narrow .b-head:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){.chart.narrow .b-head::after{transition:none}}
+
   footer{margin-top:20px;color:var(--muted);font-size:13px}
   footer:has(#status:empty){display:none}
   .loading{padding:60px 0;text-align:center;color:var(--muted);font-size:14px}
@@ -94,6 +106,7 @@
     @page{size:A4 landscape;margin:8mm}
     .page{padding:0;max-width:none}
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .chart.narrow .b-body[hidden]{display:block}
   }
 </style>
 
@@ -279,7 +292,6 @@ function tagFor(p){
 /* Vergleichsform für Funktions- und Einheitentexte (Satzzeichen/Mehrfachleerzeichen egal) */
 const normWords = s => String(s || '').toLowerCase()
   .replace(/[^a-zäöüß0-9]+/g, ' ').trim().split(' ').filter(Boolean).sort().join(' ');
-
 /* Funktion nur anzeigen, wenn sie nicht bloss den Einheitentitel wiederholt */
 function fnHtml(p, unit){
   const f = p.funktion || '';
@@ -332,6 +344,7 @@ function wrapTitles(){
    Umbruch nur zwischen Vor- und Nachname (CSS) */
 
 /* ================= Modell ================= */
+const OPEN = new Set();
 let MODEL = null, MODE = null, META = [], CARD = new Map();
 const chart = document.getElementById('chart');
 
@@ -367,6 +380,7 @@ function render(mode){
   const ceoHtml = `<div class="ceo-row"><div class="ceo" style="--bg:${ceoCol};--fg:${onColor(ceoCol)}">
       <b>${esc(ceoP[0]?.funktion || 'CEO')}</b><span>${ceoP.map(p => esc(fullName(p))).join(', ') || '&nbsp;'}</span></div></div>`;
 
+  const acc = mode === 'narrow';
   const bereiche = root.kids.map(b => {
     let cols;
     if(mode === 'narrow'){
@@ -384,11 +398,11 @@ function render(mode){
     const col = colorOf(b);
     const wStyle = mode === 'wide' ? `width:calc(${n} * var(--card-w) + ${Math.max(0, n - 1)} * var(--col-gap));` : '';
     return `<section class="bereich" aria-label="${esc(b.name)}" style="${wStyle}--col:${col};--on:${onColor(col)}">
-      <div class="b-head" data-head="${esc(b.id)}">
+      <div class="b-head" data-head="${esc(b.id)}"${acc ? ` role="button" tabindex="0" aria-expanded="${OPEN.has(b.id)}" aria-controls="body-${esc(b.id)}"` : ''}>
         <h2 data-raw="${esc(b.name)}"></h2>
         <div class="lead">${lead.map(p => personHtml(p, b)).join('') || '&nbsp;'}</div>
       </div>
-      <div class="b-body" data-body="${esc(b.id)}">
+      <div class="b-body" id="body-${esc(b.id)}" data-body="${esc(b.id)}"${acc && !OPEN.has(b.id) ? ' hidden' : ''}>
         <div class="cols" style="grid-template-columns:${tmpl};justify-content:center">
           ${cols.map(c => `<div class="col">${c.map(dfsCards).join('')}</div>`).join('')}
         </div>
@@ -409,6 +423,7 @@ const VGAP = 12;
 function drawLines(){
   const svg = chart.querySelector('svg.lines');
   if(!svg) return;
+  svg.setAttribute('height', 0); /* sonst verhindert die alte Linienhoehe das Schrumpfen der Seite */
   const cr = chart.getBoundingClientRect();
   const box = el => { const r = el.getBoundingClientRect();
     return {l:r.left-cr.left, r:r.right-cr.left, t:r.top-cr.top, b:r.bottom-cr.top, cx:(r.left+r.right)/2-cr.left, cy:(r.top+r.bottom)/2-cr.top}; };
@@ -453,6 +468,7 @@ function drawLines(){
 
   META.forEach((m, i) => {
     if(!m.cols.length) return;
+    if(chart.querySelector(`[data-body="${CSS.escape(m.id)}"]`).hidden) return;
     const head = heads[i];
     const body = box(chart.querySelector(`[data-body="${CSS.escape(m.id)}"]`));
     const busY = body.t + BUS;
@@ -486,7 +502,13 @@ function drawLines(){
 }
 
 /* ================= Layout / Responsiveness ================= */
-const pickMode = w => w >= 1280 ? 'wide' : w >= 640 ? 'stack' : 'narrow';
+/* Mit Hysterese: knapp unter der Schwelle bleibt der aktuelle Modus, damit er nicht hin- und herspringt */
+const pickMode = w => {
+  const m = MODE;
+  if(w >= 1280 - (m === 'wide' ? 24 : 0)) return 'wide';
+  if(w >= 640 - (m === 'stack' ? 24 : 0)) return 'stack';
+  return 'narrow';
+};
 
 function syncHeads(){
   const hs = [...chart.querySelectorAll('.b-head')];
@@ -510,7 +532,25 @@ function layout(){
   drawLines();
 }
 const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(layout); };
-new ResizeObserver(schedule).observe(chart);
+/* Nur auf Breitenaenderungen reagieren (Hoehenaenderungen duerfen keine Neuberechnung ausloesen) */
+new ResizeObserver(() => { if(!MODEL || Math.abs(chart.clientWidth - lastW) >= 1) schedule(); }).observe(chart);
+
+/* Einklappen / Ausklappen der Bereiche (nur Handy-Ansicht) */
+function toggleBereich(head){
+  const id = head.dataset.head;
+  const body = chart.querySelector(`[data-body="${CSS.escape(id)}"]`);
+  const open = head.getAttribute('aria-expanded') !== 'true';
+  head.setAttribute('aria-expanded', String(open));
+  body.hidden = !open;
+  open ? OPEN.add(id) : OPEN.delete(id);
+  wrapTitles(); drawLines();
+}
+chart.addEventListener('click', e => { const h = e.target.closest('.b-head[role="button"]'); if(h) toggleBereich(h); });
+chart.addEventListener('keydown', e => {
+  if(e.key !== 'Enter' && e.key !== ' ') return;
+  const h = e.target.closest('.b-head[role="button"]');
+  if(h && e.target === h){ e.preventDefault(); toggleBereich(h); }
+});
 window.addEventListener('beforeprint', layout);
 
 /* ================= Start ================= */
